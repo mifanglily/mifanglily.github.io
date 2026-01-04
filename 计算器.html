@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026年房产税费&公积金贷款计算器 | 李丽晨（mifanglily）专属版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background-color: #f5f5f7;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .header {
+            text-align: center;
+            padding: 15px 0;
+            border-bottom: 2px solid #d4af37; /* 金色边框，适配豪宅调性 */
+        }
+        .header h1 {
+            font-size: 28px;
+            color: #222;
+            margin-bottom: 8px;
+        }
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+        .calculator-wrapper {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        @media (max-width: 768px) {
+            .calculator-wrapper {
+                flex-direction: column;
+            }
+        }
+        .calculator-card {
+            flex: 1;
+            min-width: 350px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            padding: 25px;
+        }
+        .card-title {
+            font-size: 22px;
+            color: #222;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card-title i {
+            color: #d4af37;
+            font-style: normal;
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .input-group label {
+            font-size: 15px;
+            color: #444;
+            font-weight: 500;
+        }
+        .input-group input, .input-group select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            outline: none;
+            transition: border 0.3s;
+        }
+        .input-group input:focus, .input-group select:focus {
+            border-color: #d4af37;
+        }
+        .btn-calculate {
+            width: 100%;
+            padding: 14px 0;
+            background-color: #d4af37;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin: 10px 0 25px;
+        }
+        .btn-calculate:hover {
+            background-color: #b8860b;
+        }
+        .result-area {
+            background-color: #fafafa;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #eee;
+        }
+        .result-title {
+            font-size: 17px;
+            color: #222;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 16px;
+            border-bottom: 1px dashed #eee;
+        }
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        .result-label {
+            color: #666;
+        }
+        .result-value {
+            color: #d4af37;
+            font-weight: 600;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px 0;
+            color: #888;
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        .footer .personal-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer .personal-info .name {
+            color: #d4af37;
+            font-weight: 600;
+            font-size: 18px;
+        }
+        .footer .personal-info .contact {
+            color: #333;
+            font-size: 16px;
+        }
+        .footer .qr-code {
+            width: 120px;
+            height: 120px;
+            border: 2px solid #d4af37;
+            border-radius: 8px;
+            padding: 5px;
+        }
+        .footer .disclaimer {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>2026年房产税费 & 公积金贷款计算器</h1>
+            <p>✅ 豪宅/刚需通用 | 输入即出结果 | 李丽晨（mifanglily）专属定制</p >
+        </div>
+
+        <div class="calculator-wrapper">
+            <!-- 二手房税费计算器 -->
+            <div class="calculator-card">
+                <div class="card-title"><i>📌</i> 二手房税费计算器</div>
+                <div class="input-group">
+                    <label>房屋总价（万元）</label>
+                    <input type="number" id="housePrice" placeholder="例：100 或 1000（豪宅可输千万级）" min="10" step="1">
+                </div>
+                <div class="input-group">
+                    <label>房屋面积（㎡）</label>
+                    <input type="number" id="houseArea" placeholder="例：120 或 300" min="30" step="1">
+                </div>
+                <div class="input-group">
+                    <label>家庭购房套数</label>
+                    <select id="houseCount">
+                        <option value="1">首套房</option>
+                        <option value="2">二套房</option>
+                        <option value="3">三套房</option>
+                        <option value="4">三套及以上</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>房屋持有年限</label>
+                    <select id="holdYears">
+                        <option value="1">未满2年</option>
+                        <option value="2">满2年不满5年</option>
+                        <option value="5">满5年不唯一</option>
+                        <option value="6">满5年唯一</option>
+                    </select>
+                </div>
+                <button class="btn-calculate" onclick="calculateTax()">计算税费</button>
+                <div class="result-area">
+                    <div class="result-title">税费计算结果（万元）</div>
+                    <div class="result-item">
+                        <span class="result-label">契税：</span>
+                        <span class="result-value" id="taxDeed">0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">增值税：</span>
+                        <span class="result-value" id="taxVat">0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">个人所得税：</span>
+                        <span class="result-value" id="taxIncome">0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">💡 总税费：</span>
+                        <span class="result-value" id="taxTotal">0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 公积金贷款计算器 -->
+            <div class="calculator-card">
+                <div class="card-title"><i>💰</i> 公积金贷款计算器</div>
+                <div class="input-group">
+                    <label>个人缴存基数（元/月）</label>
+                    <input type="number" id="fundBase" placeholder="例：15000 或 50000" min="2000" step="100">
+                </div>
+                <div class="input-group">
+                    <label>公积金账户余额（万元）</label>
+                    <input type="number" id="fundBalance" placeholder="例：5 或 50" min="3" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>公积金连续缴存年限</label>
+                    <select id="fundYears">
+                        <option value="1">≤2年</option>
+                        <option value="2">＞2年</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>贷款类型&家庭情况</label>
+                    <select id="loanType">
+                        <option value="1">首房·个人</option>
+                        <option value="2">首房·夫妻双方</option>
+                        <option value="3">首房·多子女·个人</option>
+                        <option value="4">首房·多子女·夫妻</option>
+                        <option value="5">非首房·多子女·个人</option>
+                        <option value="6">非首房·多子女·夫妻</option>
+                    </select>
+                </div>
+                <button class="btn-calculate" onclick="calculateLoan()">计算贷款额度</button>
+                <div class="result-area">
+                    <div class="result-title">贷款额度计算结果（万元）</div>
+                    <div class="result-item">
+                        <span class="result-label">按基数计算：</span>
+                        <span class="result-value" id="loanBase">0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">按余额计算：</span>
+                        <span class="result-value" id="loanBalance">0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">最高限额：</span>
+                        <span class="result-value" id="loanLimit">0.00</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">💡 可贷额度：</span>
+                        <span class="result-value" id="loanTotal">0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="personal-info">
+                <div class="name">李丽晨（mifanglily）</div>
+                <div class="contact">25年房产专家 | 豪宅/刚需置业顾问</div>
+            </div>
+            < img src="https://via.placeholder.com/120x120?text=二维码" alt="李丽晨的微信二维码" class="qr-code">
+            <div class="disclaimer">本计算器由李丽晨专属定制 | 适配2026年最新税费&贷款政策 | 仅供参考，最终以官方为准</div>
+        </div>
+    </div>
+
+    <script>
+        // 税费计算逻辑（贴合2026年规则）
+        function calculateTax() {
+            const price = parseFloat(document.getElementById('housePrice').value) || 0;
+            const area = parseFloat(document.getElementById('houseArea').value) || 0;
+            const count = document.getElementById('houseCount').value;
+            const hold = document.getElementById('holdYears').value;
+
+            let deedTax = 0, vat = 0, incomeTax = 0;
+
+            // 契税计算
+            if (count === '1') { // 首套
+                deedTax = area <= 140 ? price * 0.01 : price * 0.015;
+            } else if (count === '2') { // 二套
+                deedTax = area <= 140 ? price * 0.01 : price * 0.015;
+            } else if (count === '3') { // 三套
+                deedTax = area > 140 ? price * 0.02 : price * 0.015;
+            } else { // 三套及以上
+                deedTax = price * 0.03;
+            }
+
+            // 增值税计算
+            vat = hold === '1' ? price * 0.03 : 0;
+
+            // 个人所得税计算
+            if (hold === '6') { // 满5唯一
+                incomeTax = 0;
+            } else {
+                incomeTax = price * 0.01;
+            }
+
+            const total = deedTax + vat + incomeTax;
+
+            // 赋值显示
+            document.getElementById('taxDeed').textContent = deedTax.toFixed(2);
+            document.getElementById('taxVat').textContent = vat.toFixed(2);
+            document.getElementById('taxIncome').textContent = incomeTax.toFixed(2);
+            document.getElementById('taxTotal').textContent = total.toFixed(2);
+        }
+
+        // 公积金贷款计算逻辑（贴合2026年规则）
+        function calculateLoan() {
+            const base = parseFloat(document.getElementById('fundBase').value) || 0;
+            const balance = parseFloat(document.getElementById('fundBalance').value) || 3;
+            const fundYear = document.getElementById('fundYears').value;
+            const loanType = document.getElementById('loanType').value;
+
+            // 最高限额（万元）
+            const limitMap = {
+                '1':90, '2':120, '3':108, '4':144, '5':90, '6':120
+            };
+            const loanLimit = limitMap[loanType];
+
+            // 按基数计算（默认可贷30年）
+            const loanBase = (base * 7.2 * 30) / 10000;
+
+            // 按余额计算
+            const multiple = fundYear === '1' ? 15 : 20;
+            const loanBalance = balance * multiple;
+
+            // 可贷额度 = 三者取低值
+            const loanTotal = Math.min(loanBase, loanBalance, loanLimit).toFixed(2);
+
+            // 赋值显示
+            document.getElementById('loanBase').textContent = loanBase.toFixed(2);
+            document.getElementById('loanBalance').textContent = loanBalance.toFixed(2);
+            document.getElementById('loanLimit').textContent = loanLimit.toFixed(2);
+            document.getElementById('loanTotal').textContent = loanTotal;
+        }
+    </script>
+</body>
+</html>
